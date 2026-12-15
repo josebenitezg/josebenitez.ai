@@ -4,6 +4,7 @@ const routes = [
   "/",
   "/writing",
   "/about",
+  "/blog/rewrite-your-company",
   "/blog/autonomous-retail",
   "/blog/inferentia-chips",
   "/blog/paraguay-ai-factory",

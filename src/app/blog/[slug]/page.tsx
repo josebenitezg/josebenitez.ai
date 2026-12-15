@@ -24,10 +24,12 @@ export async function generateMetadata({
   }
 
   const canonical = `/blog/${slug}`;
+  const description = post.description || `An essay by ${siteConfig.name}.`;
+  const images = [post.image || "/og.png"];
 
   return {
     title: post.title,
-    description: post.description || `An essay by ${siteConfig.name}.`,
+    description,
     alternates: {
       canonical,
     },
@@ -35,11 +37,17 @@ export async function generateMetadata({
       type: "article",
       url: canonical,
       title: post.title,
-      description: post.description || `An essay by ${siteConfig.name}.`,
+      description,
       publishedTime: post.date,
       authors: [siteConfig.name],
       tags: post.tags.filter(Boolean),
-      images: [post.image || "/og.png"],
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description,
+      images,
     },
   };
 }
